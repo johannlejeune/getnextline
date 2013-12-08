@@ -5,37 +5,61 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jlejeune <jlejeune@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2013/12/05 09:01:59 by jlejeune          #+#    #+#             */
-/*   Updated: 2013/12/05 13:43:56 by jlejeune         ###   ########.fr       */
+/*   Created: 2013/12/07 08:05:04 by jlejeune          #+#    #+#             */
+/*   Updated: 2013/12/07 08:15:54 by jlejeune         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-#include "libft.h"
+#include "libft/includes/libft.h"
 #include <sys/types.h>
 #include <sys/uio.h>
 #include <unistd.h>
 
+int		ft_read_line(int fd, char *buffer, char **line, int *ret)
+{
+	char	*nl_chr;
+	char	*line_save;
+
+	if (*buffer == '\0')
+	{
+		*ret = read(fd, buffer, BUFF_SIZE);
+		if (*ret == -1 || *ret == 0)
+			return (*ret);
+		buffer[*ret] = '\0';
+	}
+	line_save = *line;
+	*line = ft_strjoin(*line, buffer);
+	*line_save = '\0';
+	free(line_save);
+	*buffer = '\0';
+	if ((nl_chr = ft_strchr(*line, '\n')))
+	{
+		*nl_chr = '\0';
+		ft_strcat(buffer, (nl_chr + 1));
+		return (1);
+	}
+	return (0);
+}
+
 int		get_next_line(int const fd, char **line)
 {
-	static char		buffer[BUFF_SIZE];
+	static	char	buffer[BUFF_SIZE + 1];
 	int				ret;
-	char			*line_bak;
+	int				read_ret;
 
+	if (fd < 0 || BUFF_SIZE <= 0 || line == NULL)
+		return (-1);
 	*line = (char *)malloc(BUFF_SIZE * sizeof(char));
+	if (*line == NULL)
+		return (-1);
 	**line = '\0';
-	while ((ret = read(fd, buffer, 1)))
+	while (!(ret = ft_read_line(fd, buffer, line, &read_ret)))
 	{
+		if (*buffer == '\0' && **line == '\0' && !read_ret)
+			break ;
 		if (ret == -1)
 			return (-1);
-		buffer[ret] = '\0';
-		if (*buffer == '\n')
-			break ;
-		line_bak = *line;
-		*line = ft_strjoin(*line, buffer);
-		if (!*line)
-			return (-1);
-		free(line_bak);
 	}
-	return ((ret != 0));
+	return ((*buffer != '\0') || (**line != '\0') || ret);
 }
