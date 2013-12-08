@@ -6,7 +6,7 @@
 /*   By: jlejeune <jlejeune@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2013/12/07 08:05:04 by jlejeune          #+#    #+#             */
-/*   Updated: 2013/12/08 07:45:16 by jlejeune         ###   ########.fr       */
+/*   Updated: 2013/12/08 19:52:37 by jlejeune         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,28 @@
 #include <sys/types.h>
 #include <sys/uio.h>
 #include <unistd.h>
+
+int		get_next_line(int const fd, char **line)
+{
+	static	char	buffer[BUFF_SIZE + 1];
+	int				ret;
+	int				read_ret;
+
+	if (fd < 0 || BUFF_SIZE <= 0 || line == NULL)
+		return (-1);
+	*line = (char *)malloc(BUFF_SIZE * sizeof(char));
+	if (*line == NULL)
+		return (-1);
+	**line = '\0';
+	while (!(ret = ft_read_line(fd, buffer, line, &read_ret)))
+	{
+		if (*buffer == '\0' && **line == '\0' && !read_ret)
+			break ;
+		if (ret == -1)
+			return (-1);
+	}
+	return ((*buffer != '\0') || (**line != '\0') || ret > 0);
+}
 
 int		ft_read_line(int fd, char *buffer, char **line, int *ret)
 {
@@ -40,26 +62,4 @@ int		ft_read_line(int fd, char *buffer, char **line, int *ret)
 		return (1);
 	}
 	return (0);
-}
-
-int		get_next_line(int const fd, char **line)
-{
-	static	char	buffer[BUFF_SIZE + 1];
-	int				ret;
-	int				read_ret;
-
-	if (fd < 0 || BUFF_SIZE <= 0 || line == NULL)
-		return (-1);
-	*line = (char *)malloc(BUFF_SIZE * sizeof(char));
-	if (*line == NULL)
-		return (-1);
-	**line = '\0';
-	while (!(ret = ft_read_line(fd, buffer, line, &read_ret)))
-	{
-		if (*buffer == '\0' && **line == '\0' && !read_ret)
-			break ;
-		if (ret == -1)
-			return (-1);
-	}
-	return ((*buffer != '\0') || (**line != '\0') || ret > 0);
 }
