@@ -6,7 +6,7 @@
 /*   By: jlejeune <jlejeune@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2013/12/07 08:05:04 by jlejeune          #+#    #+#             */
-/*   Updated: 2013/12/07 08:15:54 by jlejeune         ###   ########.fr       */
+/*   Updated: 2013/12/08 07:45:16 by jlejeune         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,5 +61,5 @@ int		get_next_line(int const fd, char **line)
 		if (ret == -1)
 			return (-1);
 	}
-	return ((*buffer != '\0') || (**line != '\0') || ret);
+	return ((*buffer != '\0') || (**line != '\0') || ret > 0);
 }
