@@ -6,11 +6,12 @@
 /*   By: jlejeune <jlejeune@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2013/11/20 23:06:41 by jlejeune          #+#    #+#             */
-/*   Updated: 2013/12/08 03:06:54 by jlejeune         ###   ########.fr       */
+/*   Updated: 2015/12/03 17:48:15 by jlejeune         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/libft.h"
+#include "libft.h"
+#include <stdio.h>
 
 static int	ft_isspace(int c)
 {

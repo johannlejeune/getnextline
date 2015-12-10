@@ -6,11 +6,11 @@
 /*   By: jlejeune <jlejeune@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2013/11/20 20:31:50 by jlejeune          #+#    #+#             */
-/*   Updated: 2013/12/01 07:20:40 by jlejeune         ###   ########.fr       */
+/*   Updated: 2013/11/30 23:29:55 by jlejeune         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/libft.h"
+#include "libft.h"
 
 int		ft_strncmp(const char *s1, const char *s2, size_t n)
 {

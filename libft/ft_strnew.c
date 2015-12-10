@@ -6,11 +6,11 @@
 /*   By: jlejeune <jlejeune@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2013/11/21 23:22:26 by jlejeune          #+#    #+#             */
-/*   Updated: 2013/12/05 13:47:02 by jlejeune         ###   ########.fr       */
+/*   Updated: 2015/12/05 23:10:22 by jlejeune         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/libft.h"
+#include "libft.h"
 
 char	*ft_strnew(size_t size)
 {

@@ -6,11 +6,11 @@
 /*   By: jlejeune <jlejeune@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2013/11/22 19:30:45 by jlejeune          #+#    #+#             */
-/*   Updated: 2013/12/05 13:54:48 by jlejeune         ###   ########.fr       */
+/*   Updated: 2015/12/03 17:53:22 by jlejeune         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/libft.h"
+#include "libft.h"
 
 static void	goto_next(char **s, char c)
 {
@@ -60,7 +60,7 @@ char		**ft_strsplit(char const *s, char c)
 	string_count = count_strings(work, c);
 	if (!(ret = (char **)malloc((string_count + 1) * sizeof(char *))))
 		return (NULL);
-	ret[string_count] = '\0';
+	ret[string_count] = 0;
 	ret_backup = ret;
 	while (string_count--)
 	{

@@ -6,13 +6,13 @@
 /*   By: jlejeune <jlejeune@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2013/11/22 22:22:18 by jlejeune          #+#    #+#             */
-/*   Updated: 2013/11/26 22:36:26 by jlejeune         ###   ########.fr       */
+/*   Updated: 2015/12/03 17:51:24 by jlejeune         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "includes/libft.h"
+#include "libft.h"
 
-char    *ft_strnstr(const char *s1, const char *s2, size_t n)
+char	*ft_strnstr(const char *s1, const char *s2, size_t n)
 {
 	unsigned int	i;
 	unsigned int	len;

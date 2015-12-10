@@ -6,7 +6,7 @@
 #    By: jlejeune <jlejeune@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2013/11/19 23:00:13 by jlejeune          #+#    #+#              #
-#    Updated: 2013/12/08 04:03:45 by jlejeune         ###   ########.fr        #
+#    Updated: 2015/12/06 03:26:38 by jlejeune         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -63,11 +63,27 @@ SRC=ft_memset.c			\
 	ft_putchar_fd.c		\
 	ft_putstr_fd.c		\
 	ft_putendl_fd.c		\
-	ft_putnbr_fd.c
+	ft_putnbr_fd.c		\
+	ft_lstadd.c			\
+	ft_lstaddlast.c		\
+	ft_lstdel.c			\
+	ft_lstdelone.c		\
+	ft_lstiter.c		\
+	ft_lstmap.c			\
+	ft_lstnew.c			\
+	ft_dlstadd.c		\
+	ft_dlstaddfirst.c	\
+	ft_dlstaddlast.c	\
+	ft_dlstnew.c		\
+	ft_dlstsearch.c		\
+	ft_dlstsize.c		\
+	ft_dlstgetlast.c	\
+	ft_dlstdelone.c		\
+	ft_dlstdelall.c
 
 CC=			gcc
 
-CFLAGS=	-Wall -Werror -Wextra
+CFLAGS=		-Wall -Werror -Wextra
 
 OBJ=		$(SRC:.c=.o)
 
