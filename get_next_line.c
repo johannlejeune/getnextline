@@ -6,7 +6,7 @@
 /*   By: jlejeune <jlejeune@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2013/12/07 08:05:04 by jlejeune          #+#    #+#             */
-/*   Updated: 2015/12/10 05:00:15 by jlejeune         ###   ########.fr       */
+/*   Updated: 2015/12/10 05:03:17 by jlejeune         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 #include <sys/types.h>
 #include <sys/uio.h>
 #include <unistd.h>
-#include <stdio.h>
 
 int		get_next_line(int const fd, char **line)
 {
