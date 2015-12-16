@@ -6,7 +6,7 @@
 /*   By: jlejeune <jlejeune@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2015/12/16 06:25:39 by jlejeune          #+#    #+#             */
-/*   Updated: 2015/12/16 07:55:07 by jlejeune         ###   ########.fr       */
+/*   Updated: 2015/12/16 07:59:32 by jlejeune         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,12 @@
 #include <unistd.h>
 #include "libft/libft.h"
 
-// Reads the next line available in the buffer or in the file descriptor.
-// Returns -2 if an error occured, -1 if no newline is available in the buffer,
-// else returns the return value of read().
+/*
+** Reads the next line available in the buffer or in the file descriptor.
+** Returns -2 if an error occured, -1 if no newline is available in the buffer,
+** else returns the return value of read().
+*/
+
 static int	ft_read_line(int const fd, char *buffer, char **line)
 {
 	int		read_ret;
@@ -47,11 +50,14 @@ static int	ft_read_line(int const fd, char *buffer, char **line)
 	return (read_ret);
 }
 
-// Gets the next line available in the given fd and stores it in the line
-// pointer.
-// Returns -1 if an error occured, 0 if there is nothing else to read,
-// or 1 upon successful read.
-int		get_next_line(int const fd, char **line)
+/*
+** Gets the next line available in the given fd and stores it in the line
+** pointer.
+** Returns -1 if an error occured, 0 if there is nothing else to read,
+** or 1 upon successful read.
+*/
+
+int			get_next_line(int const fd, char **line)
 {
 	static	char	buffer[BUFF_SIZE + 1];
 	int				read_line_ret;
