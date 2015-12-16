@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jlejeune <jlejeune@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2013/12/02 06:58:29 by jlejeune          #+#    #+#             */
-/*   Updated: 2015/12/10 05:04:16 by jlejeune         ###   ########.fr       */
+/*   Created: 2015/12/16 06:24:53 by jlejeune          #+#    #+#             */
+/*   Updated: 2015/12/16 07:54:19 by jlejeune         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 # define GET_NEXT_LINE_H
 
 # define BUFF_SIZE 42
+# define FREE_LINE 0
 
 int		get_next_line(int const fd, char **line);
-int		ft_read_line(int fd, char *buffer, char **line, int *ret);
 
 #endif
