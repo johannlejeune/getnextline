@@ -6,7 +6,7 @@
 /*   By: jlejeune <jlejeune@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2013/11/22 16:48:11 by jlejeune          #+#    #+#             */
-/*   Updated: 2015/12/05 23:10:29 by jlejeune         ###   ########.fr       */
+/*   Updated: 2015/12/17 12:32:03 by jlejeune         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,14 +37,11 @@ char		*ft_strtrim(char const *s)
 	while (end > 0 && ft_isspace(s[end - 1]))
 		end--;
 	length = (end - start);
-	ret = (char *)malloc((length + 1) * sizeof(char));
-	ret = ft_memset(ret, '\0', (length + 1));
+	ret = (char *)ft_memalloc((length + 1) * sizeof(char));
+	if (!ret)
+		return (NULL);
 	i = 0;
 	while (i < length)
-	{
-		ret[i] = s[start];
-		i++;
-		start++;
-	}
+		ret[i++] = s[start++];
 	return (ret);
 }

@@ -6,7 +6,7 @@
 /*   By: jlejeune <jlejeune@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2013/11/19 14:11:21 by jlejeune          #+#    #+#             */
-/*   Updated: 2013/11/26 22:09:05 by jlejeune         ###   ########.fr       */
+/*   Updated: 2015/12/17 12:18:33 by jlejeune         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ size_t	ft_strlen(const char *s)
 	int		length;
 
 	length = 0;
-	while (s && s[length])
+	while (s[length])
 		length++;
 	return (length);
 }
