@@ -73,7 +73,7 @@ int			get_next_line(int const fd, char **line)
 		;
 	if (read_line_ret == -2)
 		return (-1);
-	if (read_line_ret == 0 && *buffer == '\0')
+	if (read_line_ret == 0 && *buffer == '\0' && **line == '\0')
 		return (0);
 	return (1);
 }
