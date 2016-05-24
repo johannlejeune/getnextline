@@ -15,14 +15,10 @@
 
 void			ft_lstdel(t_list **alst, void (*del)(void *, size_t))
 {
-	t_list	*current;
-
-	current = *alst;
-	while (current != NULL)
+	while (*alst)
 	{
-		del(current->content, current->content_size);
-		current = current->next;
-		free(current);
+		del((*alst)->content, (*alst)->content_size);
+		free(*alst);
+		*alst = (*alst)->next;
 	}
-	*alst = NULL;
 }

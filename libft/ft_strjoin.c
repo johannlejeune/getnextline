@@ -20,6 +20,8 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	char	*temp_ret;
 	size_t	len;
 
+	if (s1 == NULL || s2 == NULL)
+		return (NULL);
 	len = (ft_strlen(s1) + ft_strlen(s2));
 	ret = (char *)malloc((len + 1) * sizeof(char));
 	if (ret == NULL)

@@ -16,6 +16,8 @@ int			ft_dlstsize(t_dlist *list)
 {
 	int		size;
 
+	if (list == NULL)
+		return (0);
 	size = 0;
 	while (list)
 	{

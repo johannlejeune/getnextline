@@ -111,7 +111,7 @@ int					ft_dlstaddlast(t_dlist **list, void *content);
 t_dlist				*ft_dlstsearch(t_dlist *list, void *ref, t_cmp cmp);
 int					ft_dlstsize(t_dlist *list);
 t_dlist				*ft_dlstgetlast(t_dlist *lst);
-void				ft_dlstdelone(t_dlist *node);
-void				ft_dlstdelall(t_dlist *lst);
+void				ft_dlstdelone(t_dlist *node, void (*del)(void *));
+void				ft_dlstdelall(t_dlist **lst, void (*del)(void *));
 
 #endif

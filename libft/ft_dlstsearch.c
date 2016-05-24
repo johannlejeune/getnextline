@@ -14,6 +14,8 @@
 
 t_dlist		*ft_dlstsearch(t_dlist *list, void *ref, t_cmp cmp)
 {
+	if (list == NULL || cmp == NULL)
+		return (NULL);
 	while (list)
 	{
 		if (!cmp(list->content, ref))

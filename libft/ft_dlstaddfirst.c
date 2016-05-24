@@ -16,6 +16,8 @@ int			ft_dlstaddfirst(t_dlist **list, void *content)
 {
 	t_dlist		*node;
 
+	if (list == NULL || *list == NULL || content == NULL)
+		return (0);
 	if (!(node = ft_dlstnew(content)))
 		return (0);
 	node->next = *list;

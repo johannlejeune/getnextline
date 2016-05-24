@@ -13,12 +13,14 @@
 #include <stdlib.h>
 #include "libft.h"
 
-void			ft_dlstdelall(t_dlist *lst)
+void			ft_dlstdelall(t_dlist **lst, void (*del)(void *))
 {
-	if (lst)
+	if (lst == NULL || *lst == NULL)
+		return ;
+	while (*lst)
 	{
-		while (lst->next != lst)
-			ft_dlstdelone(lst->next);
-		ft_dlstdelone(lst);
+		del((*lst)->content);
+		free(*lst);
+		*lst = (*lst)->next;
 	}
 }

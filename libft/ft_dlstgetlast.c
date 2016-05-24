@@ -14,7 +14,7 @@
 
 t_dlist			*ft_dlstgetlast(t_dlist *lst)
 {
-	if (!lst)
+	if (lst == NULL)
 		return (NULL);
 	while (lst->next)
 		lst = lst->next;

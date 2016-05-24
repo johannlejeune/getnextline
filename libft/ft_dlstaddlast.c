@@ -17,6 +17,8 @@ int			ft_dlstaddlast(t_dlist **list, void *content)
 	t_dlist		*node;
 	t_dlist		*tmp;
 
+	if (list == NULL || *list == NULL || content == NULL)
+		return (0);
 	if (!*list)
 		return (ft_dlstaddfirst(list, content));
 	else

@@ -17,6 +17,8 @@ void	ft_striteri(char *s, void (*f)(unsigned int, char *))
 	char			*temp;
 	unsigned int	i;
 
+	if (s == NULL || f == NULL)
+		return ;
 	temp = s;
 	i = 0;
 	while (*temp != '\0')

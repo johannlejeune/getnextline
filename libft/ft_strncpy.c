@@ -17,15 +17,7 @@ char	*ft_strncpy(char *s1, const char *s2, size_t n)
 	char	*ret;
 
 	ret = s1;
-	while (n)
-	{
-		if ((*ret++ = *s2++) == '\0')
-		{
-			while (n--)
-				*ret++ = '\0';
-			break ;
-		}
-		n--;
-	}
+	while (n--)
+		*ret++ = (*s2) ? *s2++ : '\0';
 	return (s1);
 }

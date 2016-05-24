@@ -18,6 +18,8 @@ char	*ft_strmap(char const *s, char (*f)(char))
 	int		length;
 	int		i;
 
+	if (s == NULL || f == NULL)
+		return (NULL);
 	length = (int)ft_strlen(s);
 	ret = (char *)malloc((length + 1) * sizeof(char));
 	if (ret == NULL)

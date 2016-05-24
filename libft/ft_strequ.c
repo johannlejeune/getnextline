@@ -17,6 +17,8 @@ int		ft_strequ(char const *s1, char const *s2)
 	char	*temp1;
 	char	*temp2;
 
+	if (s1 == NULL || s2 == NULL)
+		return (0);
 	temp1 = (char *)s1;
 	temp2 = (char *)s2;
 	while (*temp1 == *temp2)

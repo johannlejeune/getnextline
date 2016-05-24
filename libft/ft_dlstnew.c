@@ -17,6 +17,8 @@ t_dlist		*ft_dlstnew(void *content)
 {
 	t_dlist		*node;
 
+	if (content == NULL)
+		return (NULL);
 	node = (t_dlist *)malloc(sizeof(t_dlist));
 	if (!node)
 		return (NULL);

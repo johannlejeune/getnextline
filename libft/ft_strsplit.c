@@ -54,21 +54,21 @@ char		**ft_strsplit(char const *s, char c)
 	int		string_count;
 	int		str_length;
 
+	if (s == NULL)
+		return (NULL);
 	work = (char *)s;
 	if (*work == c)
 		goto_next(&work, c);
 	string_count = count_strings(work, c);
-	if (!(ret = (char **)malloc((string_count + 1) * sizeof(char *))))
+	if (!(ret = (char **)ft_memalloc((string_count + 1) * sizeof(char *))))
 		return (NULL);
 	ret[string_count] = 0;
 	ret_backup = ret;
 	while (string_count--)
 	{
 		str_length = string_length(work, c);
-		if (str_length == 0)
-			*ret_backup++ = NULL;
-		else
-			*ret_backup++ = ft_strsub(work, 0, str_length);
+		*ret_backup++ = (str_length == 0) ?
+			NULL : ft_strsub(work, 0, str_length);
 		work += str_length;
 		goto_next(&work, c);
 	}

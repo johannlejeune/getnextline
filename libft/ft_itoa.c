@@ -12,29 +12,43 @@
 
 #include "libft.h"
 
-char	*ft_itoa(int n)
+static int		number_len(int nbr)
 {
-	char	*ret;
-	char	*temp;
-	int		backup;
+	int		i;
 
-	ret = (char *)malloc(12 * sizeof(char));
-	if (ret == NULL)
+	if (nbr == 0)
+		return (1);
+	i = 0;
+	while (nbr != 0)
+	{
+		nbr /= 10;
+		++i;
+	}
+	return (i);
+}
+
+char			*ft_itoa(int n)
+{
+	char	*s;
+	int		sign;
+	int		n_len;
+
+	if (n == -2147483648)
+		return (ft_strdup("-2147483648"));
+	sign = (n < 0) ? 1 : 0;
+	n_len = number_len(n);
+	if (!(s = (char *)ft_memalloc(sizeof(char) * (n_len + sign + 1))))
 		return (NULL);
-	ret[11] = '\0';
-	backup = n;
-	temp = (ret + 11);
-	if (n == 0)
-		*--temp = '0';
+	s += (n_len + sign);
+	*s = '\0';
+	if (!n)
+		*--s = '0';
 	while (n != 0)
 	{
-		if (backup > 0)
-			*--temp = '0' + (n % 10);
-		else
-			*--temp = '0' - (n % 10);
+		*--s = (n > 0) ? (n % 10) + '0' : ((-n) % 10) + '0';
 		n /= 10;
 	}
-	if (backup < 0)
-		*--temp = '-';
-	return (temp);
+	if (sign == 1)
+		*--s = '-';
+	return (s);
 }

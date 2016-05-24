@@ -18,6 +18,8 @@ char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 	unsigned int	length;
 	unsigned int	i;
 
+	if (s == NULL || f == NULL)
+		return (NULL);
 	length = (unsigned int)ft_strlen(s);
 	ret = (char *)malloc((length + 1) * sizeof(char));
 	if (ret == NULL)

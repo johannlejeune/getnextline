@@ -28,6 +28,8 @@ char		*ft_strtrim(char const *s)
 	int		i;
 	int		length;
 
+	if (s == NULL)
+		return (NULL);
 	start = 0;
 	end = ft_strlen(s);
 	while (ft_isspace(s[start]) && s[start])

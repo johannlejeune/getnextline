@@ -16,6 +16,8 @@ void	ft_striter(char *s, void (*f)(char *))
 {
 	char	*temp;
 
+	if (s == NULL || f == NULL)
+		return ;
 	temp = s;
 	while (*temp != '\0')
 	{
